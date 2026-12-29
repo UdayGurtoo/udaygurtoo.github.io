@@ -81,10 +81,37 @@ jobs:
             echo "No quote changes to commit."
           fi
 
-      - name: Prepare static site artifact
+      - name: Prepare static site artifact (both /mom/ and /PF9/)
         run: |
-          mkdir -p _site
-          cp index.html styles.css app.js quotes.json _site/
+          rm -rf _site
+          mkdir -p _site/mom _site/PF9
+          cp index.html styles.css app.js quotes.json _site/mom/
+          cp index.html styles.css app.js quotes.json _site/PF9/
+          touch _site/.nojekyll
+          cat <<'EOF' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta http-equiv="refresh" content="0; url=./mom/" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Multi-Portfolio Screener</title>
+            <style>
+              body { margin: 0; font-family: system-ui, sans-serif; background: #0c0d0e; color: #f1f2f4; display: grid; place-items: center; min-height: 100vh; }
+              .card { background: #17181a; border: 1px solid #2c2e33; border-radius: 12px; padding: 24px 28px; text-align: center; }
+              a { display: inline-block; margin: 8px; padding: 10px 16px; border-radius: 8px; background: #f1f2f4; color: #0c0d0e; text-decoration: none; font-weight: 600; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <h2>Multi-Portfolio Screener</h2>
+              <p>Select a deployment link:</p>
+              <a href="./mom/">Open /mom/</a>
+              <a href="./PF9/">Open /PF9/</a>
+            </div>
+          </body>
+          </html>
+          EOF
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
