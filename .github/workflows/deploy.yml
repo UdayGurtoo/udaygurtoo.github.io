@@ -1,0 +1,98 @@
+name: Sync Quotes & Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force sync all markets & MF/NPS'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+  schedule:
+    # 1. Daily 08:00 AM IST (02:30 UTC) — Mutual Funds (AMFI) & NPS Tier-I (PFRDA/NPSNAV)
+    - cron: '30 2 * * *'
+    # 2. Indian Market Hours: 09:15–15:30 IST (03:45–10:00 UTC), Mon–Fri (every 30 min)
+    - cron: '45 3 * * 1-5'
+    - cron: '15,45 4-9 * * 1-5'
+    # 3. Indian 1-Hour Post-Close Final Check: 16:30 IST (11:00 UTC), Mon–Fri
+    - cron: '0 11 * * 1-5'
+    # 4. US Market Hours: 09:30–16:00 ET (~13:30–21:00 UTC), Mon–Fri (every 30 min)
+    - cron: '30 13 * * 1-5'
+    - cron: '0,30 14-20 * * 1-5'
+    # 5. US 1-Hour Post-Close Final Check: ~17:00 ET (21:00 EDT / 22:00 EST UTC), Mon–Fri
+    - cron: '0 21,22 * * 1-5'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages-sync'
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run market-hours-gated quote sync
+        env:
+          FORCE_INPUT: ${{ github.event.inputs.force || 'false' }}
+          EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+        run: |
+          if [ "$FORCE_INPUT" = "true" ]; then
+            node scripts/update-quotes.js --force
+          elif [ "$EVENT_SCHEDULE" = "30 2 * * *" ]; then
+            node scripts/update-quotes.js --mf-nps
+          elif [ "$EVENT_SCHEDULE" = "0 11 * * 1-5" ]; then
+            node scripts/update-quotes.js --india-eod
+          elif [ "$EVENT_SCHEDULE" = "0 21,22 * * 1-5" ]; then
+            node scripts/update-quotes.js --us-eod
+          else
+            node scripts/update-quotes.js
+          fi
+
+      - name: Commit updated quotes.json & app.js to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet quotes.json app.js; then
+            git add quotes.json app.js
+            git commit -m "chore(quotes): automated market-hours sync [skip ci]"
+            git push origin main
+          else
+            echo "No quote changes to commit."
+          fi
+
+      - name: Prepare static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js quotes.json _site/
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          publish_branch: gh-pages
+          force_orphan: false
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_message: 'deploy: publish static screener to gh-pages'
