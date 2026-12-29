@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29T19:31:16.343Z",
+  "fx": {
+    "usdInr": 93.53,
+    "source": "open.er-api.com",
+    "updatedAt": "2026-12-29T19:31:16.889Z"
+  },
+  "marketWindows": {
+    "india": {
+      "status": "CLOSED",
+      "postCloseVerified": false
+    },
+    "us": {
+      "status": "OPEN",
+      "postCloseVerified": false
+    },
+    "mfNps": {
+      "status": "FROZEN",
+      "lastNavSync": null
+    }
+  },
+  "googleVerified": {
+    "verifiedCount": 0,
+    "totalEquities": 20,
+    "lastVerifiedAt": null
+  },
+  "quotes": {
+    "GOOG": {
+      "price": 282.694,
+      "prevClose": 282.694,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "NVDA": {
+      "price": 140.2,
+      "prevClose": 140.2,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "AMZN": {
+      "price": 272.9,
+      "prevClose": 272.9,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "SCHW": {
+      "price": 94.9,
+      "prevClose": 94.9,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "ROST": {
+      "price": 197.88,
+      "prevClose": 197.88,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "SPGI": {
+      "price": 469.69,
+      "prevClose": 469.69,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "SNPS": {
+      "price": 417.09,
+      "prevClose": 417.09,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "AMAT": {
+      "price": 298.6,
+      "prevClose": 298.6,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "KLAC": {
+      "price": 139.95,
+      "prevClose": 139.95,
+      "currency": "USD",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-29T19:23:00.000Z"
+    },
+    "CHOLAFIN.NS": {
+      "price": 1703.87,
+      "prevClose": 1703.87,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "BAJFINANCE.NS": {
+      "price": 1058.96,
+      "prevClose": 1058.96,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "CAMS.NS": {
+      "price": 718.5,
+      "prevClose": 718.5,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "TATACAP.NS": {
+      "price": 333,
+      "prevClose": 333,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "HDBFS.NS": {
+      "price": 501.4,
+      "prevClose": 501.4,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "M&MFIN.NS": {
+      "price": 253.5,
+      "prevClose": 253.5,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "FEDFINA.NS": {
+      "price": 126.55,
+      "prevClose": 126.55,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "VBL.NS": {
+      "price": 423,
+      "prevClose": 423,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "CUMMINSIND.NS": {
+      "price": 4189,
+      "prevClose": 4189,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "FIVESTAR.NS": {
+      "price": 337.5,
+      "prevClose": 337.5,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    },
+    "SHRIRAMFIN.NS": {
+      "price": 855.55,
+      "prevClose": 855.55,
+      "currency": "INR",
+      "source": "baseline",
+      "googleVerified": false,
+      "gfinDiffPct": 0,
+      "updatedAt": "2026-12-22T11:00:00.000Z"
+    }
+  }
+}

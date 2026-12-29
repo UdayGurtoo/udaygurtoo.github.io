@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexFolio — Multi-Portfolio Screener &amp; Live Equity Tracker</title>
+  <meta name="description" content="Responsive real-time multi-portfolio screener tracking Indian equities, ETFs, Gold, Mutual Funds, NPS Tier-I, and US equities with strict market-hours gating and EOD cross-check." />
+
+  <!-- Anti-flicker theme bootstrap (runs before CSS paints) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio_screener_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css?v=1.0.2" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header + Market Status Strip -->
+    <header class="top-header">
+      <div class="header-main">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8"></path>
+              <path d="M17 7h4v4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Multi-Portfolio Screener</h1>
+            <span class="brand-sub" id="dataSourceBadge">Loading market feed…</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="fx-box" title="Editable live USD/INR exchange rate (updates all US equity INR values instantly)">
+            <span class="fx-label">USD/INR</span>
+            <span class="fx-prefix">₹</span>
+            <input type="number" id="fxInput" step="0.01" min="50" max="150" value="93.53" aria-label="USD to INR exchange rate" />
+            <button type="button" id="fxResetBtn" class="fx-reset" title="Reset to live FX rate" aria-label="Reset USD/INR to live rate">↻</button>
+          </div>
+
+          <button type="button" id="refreshBtn" class="btn btn-ghost" title="Sync eligible live quotes (respects market-hours freeze)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Sync</span>
+          </button>
+
+          <button type="button" id="themeToggleTop" class="btn btn-icon" title="Toggle Day / Night mode" aria-label="Toggle Day / Night mode">
+            <span class="icon-sun" aria-hidden="true">☀</span>
+            <span class="icon-moon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Market Status Strip: 4 Live Pills -->
+      <div class="status-strip" role="region" aria-label="Market Status">
+        <div class="status-pill" id="pillIndia">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="pill-content">
+            <span class="pill-title">NSE/BSE (India)</span>
+            <span class="pill-meta" id="pillIndiaMeta">09:15–15:30 IST · Checking…</span>
+          </div>
+        </div>
+
+        <div class="status-pill" id="pillUS">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="pill-content">
+            <span class="pill-title">NYSE/NASDAQ (US)</span>
+            <span class="pill-meta" id="pillUSMeta">09:30–16:00 EST · Checking…</span>
+          </div>
+        </div>
+
+        <div class="status-pill" id="pillMF">
+          <span class="status-dot status-dot-frozen" aria-hidden="true"></span>
+          <div class="pill-content">
+            <span class="pill-title">Mutual Funds &amp; NPS</span>
+            <span class="pill-meta" id="pillMFMeta">Daily 08:00 AM IST NAV · Frozen Intraday</span>
+          </div>
+        </div>
+
+        <div class="status-pill" id="pillGFin">
+          <span class="status-dot status-dot-verified" aria-hidden="true"></span>
+          <div class="pill-content">
+            <span class="pill-title">Google Finance Cross-Check</span>
+            <span class="pill-meta" id="pillGFinMeta">0/0 EOD Verified</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sample Data Notice Banner (hidden now that real portfolio is loaded) -->
+    <div class="notice-banner" id="sampleBanner" hidden>
+      <div class="notice-text"></div>
+      <button type="button" class="notice-close" id="dismissBannerBtn" aria-label="Dismiss notice">×</button>
+    </div>
+
+    <!-- Top 4 KPI Cards -->
+    <section class="kpi-grid" aria-label="Portfolio KPIs">
+      <article class="kpi-card">
+        <div class="kpi-label">Total Current Value (INR)</div>
+        <div class="kpi-value mono" id="kpiTotalValue">₹0</div>
+        <div class="kpi-sub">Invested: <span class="mono" id="kpiTotalInvested">₹0</span></div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Total Unrealized P&amp;L</div>
+        <div class="kpi-value mono" id="kpiUnrealized">₹0</div>
+        <div class="kpi-sub"><span class="mono kpi-badge" id="kpiUnrealizedPct">0.00% overall</span></div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-label">Realized Profits (Closed)</div>
+        <div class="kpi-value mono" id="kpiRealized">₹0</div>
+        <div class="kpi-sub kpi-sub-wrap">
+          <span class="mono kpi-badge" id="kpiRealizedROI">0.00% ROI</span>
+          <span class="kpi-sep">·</span>
+          <span class="mono" id="kpiRealizedContrib">0.00% of invested</span>
+          <span class="kpi-sep">·</span>
+          <span class="mono" id="kpiClosedCount">0 trades</span>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-card-highlight">
+        <div class="kpi-label">Net Overall Return</div>
+        <div class="kpi-value mono" id="kpiNetReturn">₹0</div>
+        <div class="kpi-sub">
+          <span class="mono kpi-badge" id="kpiNetReturnPct">0.00% net return</span>
+          <span class="kpi-sep">·</span>
+          <span>Unrealized + Realized</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Asset Class Performance Breakdown Cards -->
+    <section class="section-block" aria-label="Asset Class Performance Breakdown">
+      <div class="section-head">
+        <h2>Asset Class Performance Breakdown</h2>
+        <span class="section-meta mono" id="lastSyncedLabel">Last synced: —</span>
+      </div>
+      <div class="breakdown-grid" id="breakdownGrid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Analytics Row: Donut Chart + Top Gainers & Laggards -->
+    <section class="analytics-grid" aria-label="Portfolio Analytics">
+      <div class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Portfolio Allocation</h2>
+          <div class="segmented" role="tablist" aria-label="Allocation mode">
+            <button type="button" class="seg-btn active" data-alloc="account" role="tab" aria-selected="true">By Account</button>
+            <button type="button" class="seg-btn" data-alloc="asset" role="tab" aria-selected="false">By Asset Class</button>
+          </div>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-wrap">
+            <svg id="allocationDonut" viewBox="0 0 220 220" class="donut-svg" aria-label="Allocation Donut Chart"></svg>
+            <div class="donut-center">
+              <span class="donut-center-label" id="donutCenterLabel">Total Value</span>
+              <span class="donut-center-val mono" id="donutCenterVal">₹0</span>
+              <span class="donut-center-sub mono" id="donutCenterSub">100.0%</span>
+            </div>
+          </div>
+          <ul class="donut-legend" id="allocationLegend"></ul>
+        </div>
+      </div>
+
+      <div class="panel movers-panel">
+        <div class="panel-head">
+          <h2>Top Gainers &amp; Laggards</h2>
+          <span class="panel-meta">By Unrealized Return %</span>
+        </div>
+        <div class="movers-columns">
+          <div class="movers-col">
+            <div class="movers-title gain">▲ Top Gainers</div>
+            <ul class="movers-list" id="topGainersList"></ul>
+          </div>
+          <div class="movers-col">
+            <div class="movers-title loss">▼ Laggards</div>
+            <ul class="movers-list" id="topLaggardsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screener & Holdings / Realized Profits Panel -->
+    <section class="panel screener-panel" aria-label="Holdings Screener">
+      <!-- Account Tabs -->
+      <div class="tabs-bar">
+        <div class="account-tabs" id="accountTabs" role="tablist" aria-label="Portfolio Accounts">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="tabs-actions">
+          <button type="button" id="addHoldingBtn" class="btn btn-primary">+ Add Holding</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-outline">Export CSV</button>
+          <button type="button" id="resetBaselineBtn" class="btn btn-outline btn-danger-outline" title="Restore original baseline holdings">Reset</button>
+        </div>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Search name, ticker, ISIN, or NPS code…" aria-label="Search holdings" />
+        </div>
+
+        <div class="filter-group">
+          <select id="assetFilter" aria-label="Filter by Asset Class">
+            <option value="ALL">All Asset Classes</option>
+            <option value="Equity">Equity</option>
+            <option value="ETF">ETF</option>
+            <option value="Mutual Fund">Mutual Fund</option>
+            <option value="NPS">NPS</option>
+            <option value="Gold">Gold</option>
+          </select>
+
+          <select id="pnlFilter" aria-label="Filter by P&amp;L Status">
+            <option value="ALL">All P&amp;L</option>
+            <option value="GAIN">Gainers (&gt; 0)</option>
+            <option value="LOSS">Losers (&lt; 0)</option>
+            <option value="FLAT">Flat (= 0)</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Sort holdings">
+            <option value="value_desc">Sort: Value (High → Low)</option>
+            <option value="value_asc">Sort: Value (Low → High)</option>
+            <option value="pnl_desc">Sort: P&amp;L ₹ (High → Low)</option>
+            <option value="pnl_asc">Sort: P&amp;L ₹ (Low → High)</option>
+            <option value="pct_desc">Sort: Return % (High → Low)</option>
+            <option value="pct_asc">Sort: Return % (Low → High)</option>
+            <option value="invested_desc">Sort: Invested (High → Low)</option>
+            <option value="name_asc">Sort: Name (A → Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Summary bar for filtered view -->
+      <div class="filtered-summary mono" id="filteredSummary"></div>
+
+      <!-- Table Wrapper -->
+      <div class="table-wrap">
+        <table class="data-table" id="screenerTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>Data Rules: Yahoo Finance <code>v8/finance/chart</code> · AMFI <code>NAVAll.txt</code> (4dp) · NPSNAV (4dp) · FX <code>open.er-api.com</code> · Outlier Guard <code>0.25x–3.0x</code></span>
+      </div>
+      <div class="footer-right mono" id="clockStrip">IST: — · ET: —</div>
+    </footer>
+  </div>
+
+  <!-- Floating Quick Theme Toggle -->
+  <button type="button" id="themeToggleFloat" class="floating-theme-btn" title="Quick switch Day / Night mode" aria-label="Quick switch Day / Night mode">
+    <span class="icon-sun" aria-hidden="true">☀</span>
+    <span class="icon-moon" aria-hidden="true">☾</span>
+  </button>
+
+  <!-- Add / Edit Holding Modal -->
+  <div class="modal-backdrop" id="holdingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Holding</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+      </div>
+      <form id="holdingForm" class="modal-form">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <label class="form-field form-full">
+            <span>Name *</span>
+            <input type="text" id="fieldName" required placeholder="e.g., HDFC Bank Ltd" />
+          </label>
+
+          <label class="form-field">
+            <span>Account *</span>
+            <select id="fieldAccount" required></select>
+          </label>
+
+          <label class="form-field">
+            <span>Asset Class *</span>
+            <select id="fieldAssetType" required>
+              <option value="Equity">Equity</option>
+              <option value="ETF">ETF</option>
+              <option value="Mutual Fund">Mutual Fund</option>
+              <option value="NPS">NPS</option>
+              <option value="Gold">Gold</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Ticker / Symbol (for Yahoo/GFin)</span>
+            <input type="text" id="fieldTicker" placeholder="e.g., HDFCBANK.NS or AAPL" />
+          </label>
+
+          <label class="form-field">
+            <span>ISIN / NPS Scheme Code</span>
+            <input type="text" id="fieldCode" placeholder="e.g., INE040A01034 or SM008001" />
+          </label>
+
+          <label class="form-field">
+            <span>Exchange</span>
+            <select id="fieldExchange">
+              <option value="NSE">NSE (India)</option>
+              <option value="BSE">BSE (India)</option>
+              <option value="NASDAQ">NASDAQ (US)</option>
+              <option value="NYSE">NYSE (US)</option>
+              <option value="NYSEARCA">NYSEARCA (US)</option>
+              <option value="AMFI">AMFI (MF)</option>
+              <option value="PFRDA">PFRDA (NPS)</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Currency *</span>
+            <select id="fieldCurrency" required>
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Quantity / Units *</span>
+            <input type="number" id="fieldQty" step="any" min="0.0001" required placeholder="0" />
+          </label>
+
+          <label class="form-field">
+            <span>Avg Buy Price / NAV *</span>
+            <input type="number" id="fieldAvgBuy" step="any" min="0.0001" required placeholder="0.00" />
+          </label>
+
+          <label class="form-field">
+            <span>Current Price / NAV *</span>
+            <input type="number" id="fieldCmp" step="any" min="0.0001" required placeholder="0.00" />
+          </label>
+
+          <label class="form-field">
+            <span>Buy Date</span>
+            <input type="date" id="fieldBuyDate" />
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modalDeleteBtn" class="btn btn-danger" hidden>Delete Holding</button>
+          <div class="modal-footer-right">
+            <button type="button" id="modalCancelBtn" class="btn btn-outline">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Holding</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js?v=1.0.2"></script>
+</body>
+</html>
