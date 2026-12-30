@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T17:32:55.423Z",
+  "updatedAt": "2026-12-30T18:19:02.328Z",
   "fx": {
     "usdInr": 93.63,
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-30T17:32:55.995Z"
+    "updatedAt": "2026-12-30T18:19:02.848Z"
   },
   "marketWindows": {
     "india": {
-      "status": "CLOSED",
+      "status": "POST_CLOSE",
       "postCloseVerified": true
     },
     "us": {
@@ -23,89 +23,89 @@
   "googleVerified": {
     "verifiedCount": 0,
     "totalEquities": 20,
-    "lastVerifiedAt": "2026-12-30T11:17:58.584Z"
+    "lastVerifiedAt": "2026-12-30T18:19:02.328Z"
   },
   "quotes": {
     "GOOG": {
-      "price": 278.58,
+      "price": 277.44,
       "prevClose": 285.76,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "NVDA": {
-      "price": 137.1,
+      "price": 136.63,
       "prevClose": 141.85,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "AMZN": {
-      "price": 273.26,
+      "price": 271.28,
       "prevClose": 274.04,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "SCHW": {
-      "price": 93.52,
+      "price": 93.6,
       "prevClose": 95.2,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "ROST": {
-      "price": 196.56,
+      "price": 196.42,
       "prevClose": 196.77,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "SPGI": {
-      "price": 468.96,
+      "price": 468.88,
       "prevClose": 470.6,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "SNPS": {
-      "price": 411.8,
+      "price": 410.01,
       "prevClose": 420.43,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "AMAT": {
-      "price": 290.86,
+      "price": 289.69,
       "prevClose": 303.99,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "KLAC": {
-      "price": 137.55,
+      "price": 137,
       "prevClose": 141.76,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T17:32:55.423Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "CHOLAFIN.NS": {
       "price": 1712,
@@ -114,7 +114,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "BAJFINANCE.NS": {
       "price": 1115.4,
@@ -123,7 +123,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "CAMS.NS": {
       "price": 683.5,
@@ -132,7 +132,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "TATACAP.NS": {
       "price": 342,
@@ -141,7 +141,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "HDBFS.NS": {
       "price": 480.1,
@@ -150,7 +150,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "M&MFIN.NS": {
       "price": 265.5,
@@ -159,7 +159,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "FEDFINA.NS": {
       "price": 127.46,
@@ -168,7 +168,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "VBL.NS": {
       "price": 410.05,
@@ -177,7 +177,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "CUMMINSIND.NS": {
       "price": 4100,
@@ -186,7 +186,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "FIVESTAR.NS": {
       "price": 336.25,
@@ -195,7 +195,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "SHRIRAMFIN.NS": {
       "price": 818,
@@ -204,7 +204,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T11:17:58.584Z"
+      "updatedAt": "2026-12-30T18:19:02.328Z"
     },
     "INF179KC1BS5": {
       "price": 20.147,
