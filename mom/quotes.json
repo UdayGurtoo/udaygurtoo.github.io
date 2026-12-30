@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T19:31:16.343Z",
+  "updatedAt": "2026-12-30T01:49:47.002Z",
   "fx": {
-    "usdInr": 93.53,
+    "usdInr": 93.63,
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-29T19:31:16.889Z"
+    "updatedAt": "2026-12-30T01:49:47.481Z"
   },
   "marketWindows": {
     "india": {
@@ -12,8 +12,8 @@
       "postCloseVerified": false
     },
     "us": {
-      "status": "OPEN",
-      "postCloseVerified": false
+      "status": "POST_CLOSE",
+      "postCloseVerified": true
     },
     "mfNps": {
       "status": "FROZEN",
@@ -23,7 +23,7 @@
   "googleVerified": {
     "verifiedCount": 0,
     "totalEquities": 20,
-    "lastVerifiedAt": null
+    "lastVerifiedAt": "2026-12-30T01:49:47.002Z"
   },
   "quotes": {
     "GOOG": {
