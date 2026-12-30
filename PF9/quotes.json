@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T11:17:58.584Z",
+  "updatedAt": "2026-12-30T14:36:30.081Z",
   "fx": {
     "usdInr": 93.63,
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-30T11:17:58.961Z"
+    "updatedAt": "2026-12-30T14:36:30.644Z"
   },
   "marketWindows": {
     "india": {
-      "status": "POST_CLOSE",
+      "status": "CLOSED",
       "postCloseVerified": true
     },
     "us": {
-      "status": "CLOSED",
+      "status": "OPEN",
       "postCloseVerified": true
     },
     "mfNps": {
@@ -27,85 +27,85 @@
   },
   "quotes": {
     "GOOG": {
-      "price": 281.75,
-      "prevClose": 289.2,
+      "price": 279.61,
+      "prevClose": 285.76,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "NVDA": {
-      "price": 140.11,
-      "prevClose": 141.83,
+      "price": 138.07,
+      "prevClose": 141.85,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "AMZN": {
-      "price": 273.99,
-      "prevClose": 274.21,
+      "price": 273.87,
+      "prevClose": 274.04,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "SCHW": {
-      "price": 94.92,
-      "prevClose": 95.54,
+      "price": 94.57,
+      "prevClose": 95.2,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "ROST": {
-      "price": 197.85,
-      "prevClose": 193.74,
+      "price": 197.74,
+      "prevClose": 196.77,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "SPGI": {
-      "price": 471.05,
-      "prevClose": 470.15,
+      "price": 471.89,
+      "prevClose": 470.6,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "SNPS": {
-      "price": 419.66,
-      "prevClose": 425.73,
+      "price": 417.07,
+      "prevClose": 420.43,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "AMAT": {
-      "price": 298.04,
-      "prevClose": 297.52,
+      "price": 295.32,
+      "prevClose": 303.99,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "KLAC": {
-      "price": 139.43,
-      "prevClose": 138.6,
+      "price": 138.31,
+      "prevClose": 141.76,
       "currency": "USD",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:25:21.759Z"
+      "updatedAt": "2026-12-30T14:36:30.081Z"
     },
     "CHOLAFIN.NS": {
       "price": 1712,
