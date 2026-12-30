@@ -139,14 +139,15 @@ function updateAppJsBaseline(appSrc, quotesMap, holdings) {
 }
 
 /* ---------- Upstream Fetchers ---------- */
-async function fetchWithTimeout(url, timeoutMs = 10000) {
+async function fetchWithTimeout(url, timeoutMs = 10000, userAgent = 'Mozilla/5.0 (compatible; PortfolioScreener/1.0)') {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+        'User-Agent': userAgent,
+        'Accept': '*/*',
         'Accept-Language': 'en-US,en;q=0.9'
       }
     });
@@ -155,6 +156,10 @@ async function fetchWithTimeout(url, timeoutMs = 10000) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function fetchFx() {
@@ -168,15 +173,33 @@ async function fetchFx() {
 }
 
 async function fetchYahoo(symbol) {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=2d`;
-  const res = await fetchWithTimeout(url, 8000);
-  const data = await res.json();
-  const meta = data?.chart?.result?.[0]?.meta;
-  if (!meta) throw new Error(`Missing chart meta for ${symbol}`);
-  const price = Number(meta.regularMarketPrice);
-  const prevClose = Number(meta.chartPreviousClose || meta.previousClose || price);
-  if (!Number.isFinite(price) || price <= 0) throw new Error(`Bad price for ${symbol}`);
-  return { price: Number(price.toFixed(2)), prevClose: Number(prevClose.toFixed(2)) };
+  const hosts = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
+  const uas = [
+    'Mozilla/5.0 (compatible; PortfolioScreener/1.0)',
+    'PortfolioScreener/1.0'
+  ];
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    for (const host of hosts) {
+      const url = `https://${host}/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=2d`;
+      try {
+        const res = await fetchWithTimeout(url, 8000, uas[attempt % uas.length]);
+        const data = await res.json();
+        const meta = data?.chart?.result?.[0]?.meta;
+        if (!meta) throw new Error(`Missing chart meta for ${symbol}`);
+        const price = Number(meta.regularMarketPrice);
+        const prevClose = Number(meta.chartPreviousClose || meta.previousClose || price);
+        if (!Number.isFinite(price) || price <= 0) throw new Error(`Bad price for ${symbol}`);
+        return { price: Number(price.toFixed(2)), prevClose: Number(prevClose.toFixed(2)) };
+      } catch (err) {
+        lastErr = err;
+        if (String(err.message).includes('HTTP 429')) {
+          await sleep(300 * (attempt + 1));
+        }
+      }
+    }
+  }
+  throw lastErr || new Error(`Yahoo fetch failed for ${symbol}`);
 }
 
 function toGoogleFinanceSlug(holding) {
@@ -322,6 +345,7 @@ async function main() {
       };
       console.log(`[Quote] ${h.ticker} = ${candidatePrice.toFixed(2)} (${source}${googleVerified ? ', GFin ✓' : ''})`);
     }
+    await sleep(120);
   }
 
   // 3. Mutual Funds (AMFI 4-decimal NAV) & NPS Tier-I (NPSNAV 4-decimal NAV)

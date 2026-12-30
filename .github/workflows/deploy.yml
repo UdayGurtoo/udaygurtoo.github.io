@@ -17,14 +17,15 @@ on:
   schedule:
     # 1. Daily 08:00 AM IST (02:30 UTC) — Mutual Funds (AMFI) & NPS Tier-I (PFRDA/NPSNAV)
     - cron: '30 2 * * *'
-    # 2. Indian Market Hours: 09:15–15:30 IST (03:45–10:00 UTC), Mon–Fri (every 30 min)
+    # 2. Indian Market Hours: 09:15–15:30 IST (03:45–10:00 UTC), Mon–Fri (every 15 min)
     - cron: '45 3 * * 1-5'
-    - cron: '15,45 4-9 * * 1-5'
+    - cron: '*/15 4-9 * * 1-5'
+    - cron: '0 10 * * 1-5'
     # 3. Indian 1-Hour Post-Close Final Check: 16:30 IST (11:00 UTC), Mon–Fri
     - cron: '0 11 * * 1-5'
-    # 4. US Market Hours: 09:30–16:00 ET (~13:30–21:00 UTC), Mon–Fri (every 30 min)
-    - cron: '30 13 * * 1-5'
-    - cron: '0,30 14-20 * * 1-5'
+    # 4. US Market Hours: 09:30–16:00 ET (~13:30–21:00 UTC), Mon–Fri (every 15 min)
+    - cron: '30,45 13 * * 1-5'
+    - cron: '*/15 14-20 * * 1-5'
     # 5. US 1-Hour Post-Close Final Check: ~17:00 ET (21:00 EDT / 22:00 EST UTC), Mon–Fri
     - cron: '0 21,22 * * 1-5'
 
