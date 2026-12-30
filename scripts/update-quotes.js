@@ -234,7 +234,9 @@ async function fetchAmfiNavMap(targetIsins) {
     const isinDiv = (parts[2] || '').trim().toUpperCase();
     const matchedIsin = want.has(isinGrowth) ? isinGrowth : want.has(isinDiv) ? isinDiv : null;
     if (!matchedIsin) continue;
-    const nav = Number((parts[4] || '').trim());
+    // AMFI NAVAll.txt uses 8 cols (SchemeCode;ISIN;ISIN_Div;Name;Plan;Option;NAV;Date) or legacy 6 cols (NAV at index 4)
+    const navStr = (parts.length >= 8 ? parts[6] : parts[4] || '').trim();
+    const nav = Number(navStr);
     if (Number.isFinite(nav) && nav > 0) {
       result.set(matchedIsin, Number(nav.toFixed(4)));
     }
