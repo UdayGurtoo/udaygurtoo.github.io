@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T06:33:11.559Z",
+  "updatedAt": "2026-12-30T09:40:44.336Z",
   "fx": {
     "usdInr": 93.63,
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-30T06:33:11.911Z"
+    "updatedAt": "2026-12-30T09:40:44.744Z"
   },
   "marketWindows": {
     "india": {
@@ -16,8 +16,8 @@
       "postCloseVerified": true
     },
     "mfNps": {
-      "status": "FROZEN",
-      "lastNavSync": "2026-12-30T06:32:41.162Z"
+      "status": "UPDATED",
+      "lastNavSync": "2026-12-30T09:40:44.336Z"
     }
   },
   "googleVerified": {
@@ -108,103 +108,103 @@
       "updatedAt": "2026-12-30T06:25:21.759Z"
     },
     "CHOLAFIN.NS": {
-      "price": 1727.6,
+      "price": 1689.6,
       "prevClose": 1747.4,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "BAJFINANCE.NS": {
-      "price": 1090,
+      "price": 1085.7,
       "prevClose": 1090.3,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "CAMS.NS": {
-      "price": 707.9,
+      "price": 687.05,
       "prevClose": 704.5,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "TATACAP.NS": {
-      "price": 340.1,
+      "price": 341.95,
       "prevClose": 343,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "HDBFS.NS": {
-      "price": 484,
+      "price": 479.95,
       "prevClose": 487.95,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "M&MFIN.NS": {
-      "price": 268.3,
+      "price": 265.5,
       "prevClose": 261.05,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "FEDFINA.NS": {
-      "price": 127.44,
+      "price": 127.11,
       "prevClose": 128.19,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "VBL.NS": {
-      "price": 412.05,
+      "price": 408.25,
       "prevClose": 417.85,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "CUMMINSIND.NS": {
-      "price": 4192.1,
+      "price": 4148.1,
       "prevClose": 4330.4,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "FIVESTAR.NS": {
-      "price": 341.15,
+      "price": 335.85,
       "prevClose": 345.8,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "SHRIRAMFIN.NS": {
-      "price": 839.7,
+      "price": 823.65,
       "prevClose": 852.6,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-30T06:33:11.559Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "INF179KC1BS5": {
       "price": 20.147,
@@ -213,7 +213,7 @@
       "source": "amfi",
       "precision": 4,
       "googleVerified": false,
-      "updatedAt": "2026-12-30T06:32:41.162Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     },
     "INF204K01XF9": {
       "price": 334.3278,
@@ -222,7 +222,7 @@
       "source": "amfi",
       "precision": 4,
       "googleVerified": false,
-      "updatedAt": "2026-12-30T06:32:41.162Z"
+      "updatedAt": "2026-12-30T09:40:44.336Z"
     }
   }
 }
