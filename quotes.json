@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T11:37:28.761Z",
+  "updatedAt": "2026-12-31T11:43:00.125Z",
   "fx": {
     "usdInr": 93.77,
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-31T11:37:29.153Z"
+    "updatedAt": "2026-12-31T11:43:00.709Z"
   },
   "marketWindows": {
     "india": {
@@ -23,7 +23,7 @@
   "googleVerified": {
     "verifiedCount": 0,
     "totalEquities": 20,
-    "lastVerifiedAt": "2026-12-31T11:37:28.761Z"
+    "lastVerifiedAt": "2026-12-31T11:43:00.125Z"
   },
   "quotes": {
     "GOOG": {
@@ -114,7 +114,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "BAJFINANCE.NS": {
       "price": 1104.1,
@@ -123,7 +123,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "CAMS.NS": {
       "price": 699.1,
@@ -132,7 +132,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "TATACAP.NS": {
       "price": 343.85,
@@ -141,7 +141,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "HDBFS.NS": {
       "price": 476.15,
@@ -150,7 +150,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "M&MFIN.NS": {
       "price": 263.05,
@@ -159,7 +159,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "FEDFINA.NS": {
       "price": 125.86,
@@ -168,7 +168,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "VBL.NS": {
       "price": 415,
@@ -177,7 +177,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "CUMMINSIND.NS": {
       "price": 4212.8,
@@ -186,7 +186,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "FIVESTAR.NS": {
       "price": 344.8,
@@ -195,7 +195,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "SHRIRAMFIN.NS": {
       "price": 841.8,
@@ -204,7 +204,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T11:37:28.761Z"
+      "updatedAt": "2026-12-31T11:43:00.125Z"
     },
     "INF179KC1BS5": {
       "price": 19.938,
