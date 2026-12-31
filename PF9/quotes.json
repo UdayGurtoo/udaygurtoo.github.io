@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T09:41:49.509Z",
+  "updatedAt": "2026-12-31T11:37:28.761Z",
   "fx": {
     "usdInr": 93.77,
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-31T09:41:50.028Z"
+    "updatedAt": "2026-12-31T11:37:29.153Z"
   },
   "marketWindows": {
     "india": {
-      "status": "OPEN",
+      "status": "POST_CLOSE",
       "postCloseVerified": true
     },
     "us": {
@@ -16,14 +16,14 @@
       "postCloseVerified": true
     },
     "mfNps": {
-      "status": "UPDATED",
+      "status": "FROZEN",
       "lastNavSync": "2026-12-31T09:41:49.509Z"
     }
   },
   "googleVerified": {
     "verifiedCount": 0,
     "totalEquities": 20,
-    "lastVerifiedAt": "2026-12-31T01:34:55.733Z"
+    "lastVerifiedAt": "2026-12-31T11:37:28.761Z"
   },
   "quotes": {
     "GOOG": {
@@ -108,49 +108,49 @@
       "updatedAt": "2026-12-31T01:34:55.733Z"
     },
     "CHOLAFIN.NS": {
-      "price": 1729,
+      "price": 1732,
       "prevClose": 1712,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "BAJFINANCE.NS": {
-      "price": 1097,
+      "price": 1104.1,
       "prevClose": 1115.4,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "CAMS.NS": {
-      "price": 700.6,
+      "price": 699.1,
       "prevClose": 683.5,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "TATACAP.NS": {
-      "price": 343.55,
+      "price": 343.85,
       "prevClose": 342,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "HDBFS.NS": {
-      "price": 475.3,
+      "price": 476.15,
       "prevClose": 480.1,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "M&MFIN.NS": {
       "price": 263.05,
@@ -159,52 +159,52 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "FEDFINA.NS": {
-      "price": 125.78,
+      "price": 125.86,
       "prevClose": 127.46,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "VBL.NS": {
-      "price": 413.9,
+      "price": 415,
       "prevClose": 410.05,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "CUMMINSIND.NS": {
-      "price": 4218,
+      "price": 4212.8,
       "prevClose": 4100,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "FIVESTAR.NS": {
-      "price": 344.95,
+      "price": 344.8,
       "prevClose": 336.25,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "SHRIRAMFIN.NS": {
-      "price": 836.25,
+      "price": 841.8,
       "prevClose": 818,
       "currency": "INR",
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2026-12-31T09:41:49.509Z"
+      "updatedAt": "2026-12-31T11:37:28.761Z"
     },
     "INF179KC1BS5": {
       "price": 19.938,
