@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T18:45:29.198Z",
+  "updatedAt": "2027-01-01T20:57:25.996Z",
   "fx": {
     "usdInr": 93.63,
     "source": "open.er-api.com",
-    "updatedAt": "2027-01-01T18:45:29.585Z"
+    "updatedAt": "2027-01-01T20:57:26.401Z"
   },
   "marketWindows": {
     "india": {
-      "status": "POST_CLOSE",
+      "status": "CLOSED",
       "postCloseVerified": true
     },
     "us": {
@@ -33,7 +33,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "NVDA": {
       "price": 134.85,
@@ -42,7 +42,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "AMZN": {
       "price": 270.02,
@@ -51,7 +51,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "SCHW": {
       "price": 92.25,
@@ -60,7 +60,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "ROST": {
       "price": 195.49,
@@ -69,7 +69,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "SPGI": {
       "price": 466.76,
@@ -78,7 +78,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "SNPS": {
       "price": 405.27,
@@ -87,7 +87,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "AMAT": {
       "price": 286.24,
@@ -96,7 +96,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "KLAC": {
       "price": 134.24,
@@ -105,7 +105,7 @@
       "source": "yahoo",
       "googleVerified": false,
       "gfinDiffPct": 0,
-      "updatedAt": "2027-01-01T18:45:29.198Z"
+      "updatedAt": "2027-01-01T20:57:25.996Z"
     },
     "CHOLAFIN.NS": {
       "price": 1742.7,
