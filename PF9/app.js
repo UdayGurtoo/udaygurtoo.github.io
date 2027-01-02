@@ -54,8 +54,8 @@
     { id: 'h-cumminsind', account: 'IN', name: 'Cummins India Ltd', ticker: 'CUMMINSIND.NS', code: 'INE298A01020', exchange: 'NSE', assetType: 'Equity', currency: 'INR', qty: 5, avgBuy: 4189.00, cmp: 4191.90, prevClose: 4212.80, buyDate: '2026-12-22', googleVerified: false },
     { id: 'h-fivestar', account: 'IN', name: 'Five-Star Business Finance Ltd', ticker: 'FIVESTAR.NS', code: 'INE128S01021', exchange: 'NSE', assetType: 'Equity', currency: 'INR', qty: 34, avgBuy: 337.50, cmp: 360.10, prevClose: 344.80, buyDate: '2026-12-22', googleVerified: false },
     { id: 'h-shriramfin', account: 'IN', name: 'Shriram Finance Ltd', ticker: 'SHRIRAMFIN.NS', code: 'INE721A01047', exchange: 'NSE', assetType: 'Equity', currency: 'INR', qty: 13, avgBuy: 855.55, cmp: 845.00, prevClose: 841.80, buyDate: '2026-12-22', googleVerified: false },
-    { id: 'h-hdfc-mcf', account: 'IN', name: 'HDFC Multi Cap Fund - Direct Plan - Growth', ticker: '', code: 'INF179KC1BS5', exchange: 'AMFI', assetType: 'Mutual Fund', currency: 'INR', qty: 2443.07, avgBuy: 20.47, cmp: 20.1360, prevClose: 19.9380, buyDate: '2024-09-03', googleVerified: false },
-    { id: 'h-nippon-mlcf', account: 'IN', name: 'Nippon India Multi Cap Fund - Direct Plan - Growth', ticker: '', code: 'INF204K01XF9', exchange: 'AMFI', assetType: 'Mutual Fund', currency: 'INR', qty: 153.02, avgBuy: 326.74, cmp: 333.5798, prevClose: 331.2308, buyDate: '2024-09-03', googleVerified: false }
+    { id: 'h-hdfc-mcf', account: 'IN', name: 'HDFC Multi Cap Fund - Direct Plan - Growth', ticker: '', code: 'INF179KC1BS5', exchange: 'AMFI', assetType: 'Mutual Fund', currency: 'INR', qty: 2443.07, avgBuy: 20.47, cmp: 20.1050, prevClose: 20.1360, buyDate: '2024-09-03', googleVerified: false },
+    { id: 'h-nippon-mlcf', account: 'IN', name: 'Nippon India Multi Cap Fund - Direct Plan - Growth', ticker: '', code: 'INF204K01XF9', exchange: 'AMFI', assetType: 'Mutual Fund', currency: 'INR', qty: 153.02, avgBuy: 326.74, cmp: 333.0628, prevClose: 333.5798, buyDate: '2024-09-03', googleVerified: false }
   ];
   /* BASELINE_HOLDINGS_END */
 
