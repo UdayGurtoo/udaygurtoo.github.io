@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T01:53:48.536Z",
+  "updatedAt": "2027-01-02T09:27:54.648Z",
   "fx": {
     "usdInr": 93.67,
     "source": "open.er-api.com",
-    "updatedAt": "2027-01-02T01:53:49.022Z"
+    "updatedAt": "2027-01-02T09:27:55.173Z"
   },
   "marketWindows": {
     "india": {
@@ -12,12 +12,12 @@
       "postCloseVerified": true
     },
     "us": {
-      "status": "POST_CLOSE",
+      "status": "CLOSED",
       "postCloseVerified": true
     },
     "mfNps": {
-      "status": "FROZEN",
-      "lastNavSync": "2027-01-01T09:59:11.904Z"
+      "status": "UPDATED",
+      "lastNavSync": "2027-01-02T09:27:54.648Z"
     }
   },
   "googleVerified": {
@@ -207,22 +207,22 @@
       "updatedAt": "2027-01-01T18:45:29.198Z"
     },
     "INF179KC1BS5": {
-      "price": 20.136,
-      "prevClose": 19.938,
+      "price": 20.105,
+      "prevClose": 20.136,
       "currency": "INR",
       "source": "amfi",
       "precision": 4,
       "googleVerified": false,
-      "updatedAt": "2027-01-01T09:59:11.904Z"
+      "updatedAt": "2027-01-02T09:27:54.648Z"
     },
     "INF204K01XF9": {
-      "price": 333.5798,
-      "prevClose": 331.2308,
+      "price": 333.0628,
+      "prevClose": 333.5798,
       "currency": "INR",
       "source": "amfi",
       "precision": 4,
       "googleVerified": false,
-      "updatedAt": "2027-01-01T09:59:11.904Z"
+      "updatedAt": "2027-01-02T09:27:54.648Z"
     }
   }
 }
